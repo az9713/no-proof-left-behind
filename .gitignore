@@ -1,0 +1,27 @@
+# Ignore folder
+.ignore/
+
+# Python virtual environment
+venv/
+
+# Source PDFs (copyrighted materials)
+docs/*.pdf
+
+# Utility scripts in docs
+docs/*.sh
+docs/*.py
+
+# Generated chapter files (contain expanded proofs)
+output/chapters/
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.toc
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Compiled PDF (can be regenerated)
+output/main.pdf

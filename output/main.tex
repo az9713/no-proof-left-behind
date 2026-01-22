@@ -1,0 +1,169 @@
+% Tutorial: Mathematics of Classical and Quantum Physics
+% Based on Byron & Fuller
+% Generated using physics-text-to-tutorial skill
+
+\documentclass[11pt,a4paper,twoside]{book}
+
+%% ============================================================================
+%% PACKAGES
+%% ============================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Mathematics
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{physics}
+\usepackage{cancel}
+
+% Layout
+\usepackage[margin=1in]{geometry}
+\usepackage{parskip}
+\usepackage{enumitem}
+
+% Visual elements
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+\usepackage{xcolor}
+
+% References
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+%% ============================================================================
+%% COLORS
+%% ============================================================================
+
+\definecolor{defcolor}{RGB}{0,100,150}
+\definecolor{thmcolor}{RGB}{150,50,0}
+\definecolor{intcolor}{RGB}{0,100,50}
+\definecolor{warncolor}{RGB}{180,0,0}
+\definecolor{keycolor}{RGB}{100,0,150}
+\definecolor{linkcolor}{RGB}{0,50,150}
+
+%% ============================================================================
+%% HYPERREF
+%% ============================================================================
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkcolor,
+    citecolor=linkcolor,
+    urlcolor=linkcolor,
+    pdftitle={Vectors in Classical Physics - Tutorial},
+    bookmarksnumbered=true,
+}
+
+%% ============================================================================
+%% THEOREM ENVIRONMENTS
+%% ============================================================================
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{notation}{Notation}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem*{note}{Note}
+
+%% ============================================================================
+%% TCOLORBOX ENVIRONMENTS
+%% ============================================================================
+
+\newtcolorbox{intuition}[1][]{
+    enhanced, breakable,
+    colback=intcolor!5, colframe=intcolor!70,
+    fonttitle=\bfseries, title=Intuition, #1
+}
+
+\newtcolorbox{keystep}[1][]{
+    enhanced, breakable,
+    colback=keycolor!5, colframe=keycolor!70,
+    fonttitle=\bfseries, title=Key Step, #1
+}
+
+\newtcolorbox{warning}[1][]{
+    enhanced, breakable,
+    colback=warncolor!5, colframe=warncolor!70,
+    fonttitle=\bfseries, title=Warning, #1
+}
+
+\newtcolorbox{physical}[1][]{
+    enhanced, breakable,
+    colback=blue!5, colframe=blue!50,
+    fonttitle=\bfseries, title=Physical Interpretation, #1
+}
+
+%% ============================================================================
+%% SOURCE REFERENCE COMMANDS
+%% ============================================================================
+
+% Margin note for source citations (links to original Byron & Fuller)
+\newcommand{\sourceref}[1]{\marginpar{\footnotesize\textit{#1}}}
+
+% Inline source citation (alternative when margin notes don't fit)
+\newcommand{\sourceinline}[1]{{\footnotesize\textit{[Source: #1]}}}
+
+% For citing specific equations from source
+\newcommand{\sourceeq}[1]{\textit{[#1]}}
+
+%% ============================================================================
+%% CUSTOM COMMANDS
+%% ============================================================================
+
+\renewcommand{\qedsymbol}{$\blacksquare$}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\uvect}[1]{\hat{\mathbf{#1}}}
+\newcommand{\mat}[1]{\mathbf{#1}}
+\newcommand{\trans}{^{\mathsf{T}}}
+\newcommand{\R}{\mathbb{R}}
+
+\numberwithin{equation}{section}
+
+%% ============================================================================
+%% DOCUMENT
+%% ============================================================================
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Huge\bfseries Vectors in Classical Physics\par}
+    \vspace{1cm}
+    {\Large A Research-Level Tutorial\par}
+    \vspace{2cm}
+    {\large Based on\par}
+    \vspace{0.5cm}
+    {\Large\itshape Mathematics of Classical and Quantum Physics\\
+    by F.W. Byron, Jr. and R.W. Fuller\par}
+    \vspace{2cm}
+    {\large Chapter 1: Expanded with Complete Proofs\par}
+    \vfill
+    {\large Generated using physics-text-to-tutorial skill\par}
+    \vspace{0.5cm}
+    {\large \today\par}
+\end{titlepage}
+
+\frontmatter
+\tableofcontents
+
+\mainmatter
+
+\input{chapters/ch01_scalar_product}
+\input{chapters/ch01_vector_product}
+\input{chapters/ch01_orbit_theory}
+\input{chapters/ch01_diff_ops}
+
+\end{document}

@@ -1,0 +1,284 @@
+% Physics Tutorial Template
+% For converting textbook sections to research-level tutorials
+%
+% Usage: Copy this template to your project, then:
+%   \input{preamble}  % or copy preamble content
+%   \input{physics-macros}
+%   \begin{document}
+%   ...
+%   \end{document}
+
+\documentclass[11pt,a4paper,twoside]{book}
+
+%% ============================================================================
+%% PACKAGES
+%% ============================================================================
+
+% Encoding and fonts
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% Mathematics
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{physics}      % \dv, \pdv, \bra, \ket, etc.
+\usepackage{tensor}       % Index notation
+\usepackage{cancel}       % Strike out terms
+
+% Layout and formatting
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{enumitem}
+
+% Visual elements
+\usepackage{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% References and links
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage{bookmark}
+
+% Code and algorithms (optional)
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+%% ============================================================================
+%% COLORS
+%% ============================================================================
+
+\definecolor{defcolor}{RGB}{0,100,150}      % Blue for definitions
+\definecolor{thmcolor}{RGB}{150,50,0}       % Brown for theorems
+\definecolor{proofcolor}{RGB}{50,50,50}     % Dark gray for proofs
+\definecolor{intcolor}{RGB}{0,100,50}       % Green for intuition
+\definecolor{warncolor}{RGB}{180,0,0}       % Red for warnings
+\definecolor{keycolor}{RGB}{100,0,150}      % Purple for key steps
+\definecolor{linkcolor}{RGB}{0,50,150}      % Link color
+
+%% ============================================================================
+%% HYPERREF SETUP
+%% ============================================================================
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=linkcolor,
+    citecolor=linkcolor,
+    urlcolor=linkcolor,
+    pdftitle={Physics Tutorial},
+    pdfauthor={},
+    bookmarksnumbered=true,
+}
+
+%% ============================================================================
+%% THEOREM ENVIRONMENTS
+%% ============================================================================
+
+% Definition style (no italics)
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{exercise}{Exercise}[section]
+\newtheorem{notation}{Notation}[section]
+
+% Theorem style (italics)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+
+% Remark style
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\newtheorem{observation}{Observation}[section]
+\newtheorem*{note}{Note}
+
+%% ============================================================================
+%% CUSTOM TCOLORBOX ENVIRONMENTS
+%% ============================================================================
+
+% Intuition box - explains the "why" behind results
+\newtcolorbox{intuition}[1][]{
+    enhanced,
+    breakable,
+    colback=intcolor!5,
+    colframe=intcolor!70,
+    fonttitle=\bfseries,
+    title=Intuition,
+    #1
+}
+
+% Key Step box - highlights crucial steps in derivations
+\newtcolorbox{keystep}[1][]{
+    enhanced,
+    breakable,
+    colback=keycolor!5,
+    colframe=keycolor!70,
+    fonttitle=\bfseries,
+    title=Key Step,
+    #1
+}
+
+% Warning box - common mistakes or subtleties
+\newtcolorbox{warning}[1][]{
+    enhanced,
+    breakable,
+    colback=warncolor!5,
+    colframe=warncolor!70,
+    fonttitle=\bfseries,
+    title=Warning,
+    #1
+}
+
+% Summary box - chapter/section summaries
+\newtcolorbox{summary}[1][]{
+    enhanced,
+    breakable,
+    colback=gray!5,
+    colframe=gray!70,
+    fonttitle=\bfseries,
+    title=Summary,
+    #1
+}
+
+% Physical Interpretation box
+\newtcolorbox{physical}[1][]{
+    enhanced,
+    breakable,
+    colback=blue!5,
+    colframe=blue!50,
+    fonttitle=\bfseries,
+    title=Physical Interpretation,
+    #1
+}
+
+% Advanced Topic box - connections to more advanced material
+\newtcolorbox{advanced}[1][]{
+    enhanced,
+    breakable,
+    colback=purple!5,
+    colframe=purple!50,
+    fonttitle=\bfseries,
+    title=Advanced Topic,
+    #1
+}
+
+%% ============================================================================
+%% PROOF ENVIRONMENT CUSTOMIZATION
+%% ============================================================================
+
+% Rename proof end symbol
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+% Custom proof with title
+\newenvironment{namedproof}[1][\proofname]{%
+    \begin{proof}[#1]%
+}{%
+    \end{proof}%
+}
+
+%% ============================================================================
+%% SOURCE REFERENCE COMMANDS
+%% ============================================================================
+
+% Margin note for source citations (links to original book)
+\newcommand{\sourceref}[1]{\marginpar{\footnotesize\textit{#1}}}
+
+% Inline source citation (alternative when margin notes don't fit)
+\newcommand{\sourceinline}[1]{{\footnotesize\textit{[Source: #1]}}}
+
+% For citing specific equations from source
+\newcommand{\sourceeq}[1]{\textit{[#1]}}
+
+%% ============================================================================
+%% CUSTOM COMMANDS
+%% ============================================================================
+
+% Equation references
+\newcommand{\eqn}[1]{Eq.~\eqref{#1}}
+\newcommand{\eqns}[2]{Eqs.~\eqref{#1}--\eqref{#2}}
+
+% Section references
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\chapref}[1]{Chapter~\ref{#1}}
+
+% Theorem references
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\defref}[1]{Definition~\ref{#1}}
+\newcommand{\propref}[1]{Proposition~\ref{#1}}
+
+% "By [result]" citations
+\newcommand{\by}[1]{by~\ref{#1}}
+
+%% ============================================================================
+%% EQUATION NUMBERING
+%% ============================================================================
+
+% Number equations by section
+\numberwithin{equation}{section}
+
+%% ============================================================================
+%% HEADER/FOOTER (optional)
+%% ============================================================================
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\fancyhead[LO]{\rightmark}
+\fancyhead[RE]{\leftmark}
+\renewcommand{\headrulewidth}{0.4pt}
+
+%% ============================================================================
+%% TITLE PAGE COMMAND
+%% ============================================================================
+
+\newcommand{\maketitlepage}[3]{%
+    \begin{titlepage}
+        \centering
+        \vspace*{2cm}
+        {\Huge\bfseries #1\par}
+        \vspace{1cm}
+        {\Large A Research-Level Tutorial\par}
+        \vspace{2cm}
+        {\large Based on\par}
+        \vspace{0.5cm}
+        {\Large\itshape #2\par}
+        \vspace{2cm}
+        {\large #3\par}
+        \vfill
+        {\large \today\par}
+    \end{titlepage}
+}
+
+%% ============================================================================
+%% DOCUMENT START TEMPLATE
+%% ============================================================================
+
+% Uncomment and modify for your document:
+%
+% \begin{document}
+%
+% \maketitlepage{Tutorial Title}{Source Textbook}{Your Name}
+%
+% \frontmatter
+% \tableofcontents
+%
+% \mainmatter
+% \input{chapters/ch01}
+% \input{chapters/ch02}
+% % ...
+%
+% \backmatter
+% \bibliographystyle{plain}
+% \bibliography{references}
+%
+% \end{document}

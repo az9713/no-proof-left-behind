@@ -1,0 +1,276 @@
+% Physics and Mathematics Macros
+% Common notation for mathematical physics tutorials
+%
+% Requires: amsmath, amssymb, physics, mathtools
+%
+% Usage: \input{physics-macros} in your preamble
+
+%% ============================================================================
+%% VECTOR AND MATRIX NOTATION
+%% ============================================================================
+
+% Vectors (bold)
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\bvec}[1]{\boldsymbol{#1}}          % For Greek letters
+
+% Unit vectors (bold with hat)
+\newcommand{\uvect}[1]{\hat{\mathbf{#1}}}
+\newcommand{\uvec}[1]{\hat{\mathbf{#1}}}        % Alias
+
+% Common unit vectors
+\newcommand{\xhat}{\uvect{x}}
+\newcommand{\yhat}{\uvect{y}}
+\newcommand{\zhat}{\uvect{z}}
+\newcommand{\rhat}{\uvect{r}}
+\newcommand{\that}{\uvect{\theta}}
+\newcommand{\phat}{\uvect{\phi}}
+\newcommand{\nhat}{\uvect{n}}
+
+% Matrix notation
+\newcommand{\mat}[1]{\mathbf{#1}}               % Matrix (bold)
+\newcommand{\trans}{^{\mathsf{T}}}              % Transpose
+\newcommand{\herm}{^{\dagger}}                  % Hermitian conjugate
+\newcommand{\inv}{^{-1}}                        % Inverse
+
+% Specific matrices
+\newcommand{\identity}{\mathbf{I}}              % Identity matrix
+\newcommand{\zeros}{\mathbf{0}}                 % Zero matrix
+
+%% ============================================================================
+%% DIFFERENTIAL OPERATORS
+%% ============================================================================
+
+% Note: physics package provides \grad, \div, \curl, \laplacian
+% These are alternatives if you need different notation
+
+% Gradient
+\newcommand{\gradient}{\boldsymbol{\nabla}}
+
+% Divergence (with dot)
+\newcommand{\divergence}{\boldsymbol{\nabla}\cdot}
+
+% Curl (with cross)
+\newcommand{\curlop}{\boldsymbol{\nabla}\times}
+
+% Laplacian
+\newcommand{\lap}{\nabla^2}
+\newcommand{\lapl}{\Delta}                      % Alternative notation
+
+% D'Alembertian (wave operator)
+\newcommand{\dalem}{\Box}
+\newcommand{\dAlembert}{\Box}
+
+%% ============================================================================
+%% DERIVATIVES
+%% ============================================================================
+
+% Note: physics package provides \dv, \pdv, etc.
+% These are additional or alternative forms
+
+% Ordinary derivative (Leibniz)
+\newcommand{\deriv}[2]{\frac{d #1}{d #2}}
+\newcommand{\derivn}[3]{\frac{d^{#3} #1}{d #2^{#3}}}
+
+% Partial derivative (Leibniz)
+\newcommand{\pderiv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pderivn}[3]{\frac{\partial^{#3} #1}{\partial #2^{#3}}}
+
+% Mixed partial
+\newcommand{\pmixed}[3]{\frac{\partial^2 #1}{\partial #2 \partial #3}}
+
+% Functional derivative
+\newcommand{\fderiv}[2]{\frac{\delta #1}{\delta #2}}
+
+% Material derivative
+\newcommand{\matd}{\frac{D}{Dt}}
+\newcommand{\Dt}{\frac{D}{Dt}}
+
+%% ============================================================================
+%% QUANTUM MECHANICS
+%% ============================================================================
+
+% Note: physics package provides \bra, \ket, \braket, \ketbra, etc.
+% These are additional commands
+
+% Commutator and anticommutator
+\newcommand{\comm}[2]{\left[#1, #2\right]}
+\newcommand{\acomm}[2]{\left\{#1, #2\right\}}
+\newcommand{\anticomm}[2]{\left\{#1, #2\right\}}
+
+% Operators (hat notation)
+\newcommand{\op}[1]{\hat{#1}}
+\newcommand{\oper}[1]{\hat{#1}}
+
+% Common operators
+\newcommand{\Ham}{\op{H}}                       % Hamiltonian
+\newcommand{\Lag}{\mathcal{L}}                  % Lagrangian
+\newcommand{\phat}{\op{p}}                      % Momentum operator
+\newcommand{\xop}{\op{x}}                       % Position operator
+
+% Expectation value
+\newcommand{\expect}[1]{\left\langle #1 \right\rangle}
+\newcommand{\ev}[1]{\left\langle #1 \right\rangle}
+
+% Density matrix
+\newcommand{\rhomat}{\hat{\rho}}
+
+%% ============================================================================
+%% SPECIAL FUNCTIONS AND SYMBOLS
+%% ============================================================================
+
+% Kronecker delta
+\newcommand{\kron}[2]{\delta_{#1#2}}
+\newcommand{\kdelta}{\delta}
+
+% Levi-Civita symbol
+\newcommand{\levi}{\varepsilon}
+\newcommand{\levicivita}{\varepsilon}
+
+% Metric tensor
+\newcommand{\metric}{g}
+
+% Christoffel symbols
+\newcommand{\chris}[3]{\Gamma^{#1}_{#2#3}}
+
+% Riemann tensor
+\newcommand{\riemann}[4]{R^{#1}_{\ #2#3#4}}
+
+%% ============================================================================
+%% COMMON SETS AND SPACES
+%% ============================================================================
+
+\newcommand{\R}{\mathbb{R}}                     % Real numbers
+\newcommand{\C}{\mathbb{C}}                     % Complex numbers
+\newcommand{\Z}{\mathbb{Z}}                     % Integers
+\newcommand{\N}{\mathbb{N}}                     % Natural numbers
+\newcommand{\Q}{\mathbb{Q}}                     % Rationals
+\newcommand{\F}{\mathbb{F}}                     % Generic field
+
+% Hilbert space
+\newcommand{\hilbert}{\mathcal{H}}
+
+% Function spaces
+\newcommand{\Lp}[1]{L^{#1}}
+\newcommand{\Ltwo}{L^2}
+
+%% ============================================================================
+%% COMMON OPERATIONS
+%% ============================================================================
+
+% Trace
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\Tr}{Tr}
+
+% Determinant
+\DeclareMathOperator{\Det}{det}
+
+% Rank
+\DeclareMathOperator{\rank}{rank}
+
+% Span
+\DeclareMathOperator{\spn}{span}
+
+% Image and kernel
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\kernel}{ker}
+
+% Sign function
+\DeclareMathOperator{\sgn}{sgn}
+
+% Real and imaginary parts
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\Imag}{Im}
+
+% Principal value
+\DeclareMathOperator{\pv}{P.V.}
+
+%% ============================================================================
+%% INTEGRALS AND SUMS
+%% ============================================================================
+
+% Closed contour integral
+\newcommand{\oint}{\varointclockwise}
+
+% Path integral
+\newcommand{\pathint}{\int\mathcal{D}}
+
+% Volume/surface/line elements
+\newcommand{\dV}{d^3\mathbf{r}}
+\newcommand{\dA}{d\mathbf{A}}
+\newcommand{\dl}{d\boldsymbol{\ell}}
+\newcommand{\ds}{ds}
+
+% Differentials
+\newcommand{\dd}{\mathrm{d}}                    % Upright d
+
+%% ============================================================================
+%% PHYSICS CONSTANTS (optional, uncomment if needed)
+%% ============================================================================
+
+% \newcommand{\hbar}{\hslash}                   % Reduced Planck (already exists)
+% \newcommand{\kB}{k_{\mathrm{B}}}              % Boltzmann constant
+% \newcommand{\eps}{\varepsilon_0}              % Permittivity
+% \newcommand{\munaught}{\mu_0}                 % Permeability
+% \newcommand{\clight}{c}                       % Speed of light
+
+%% ============================================================================
+%% DELIMITERS AND BRACKETS
+%% ============================================================================
+
+% Automatic sizing
+\newcommand{\paren}[1]{\left( #1 \right)}
+\newcommand{\bracket}[1]{\left[ #1 \right]}
+\newcommand{\brace}[1]{\left\{ #1 \right\}}
+\newcommand{\abs}[1]{\left| #1 \right|}
+\newcommand{\norm}[1]{\left\| #1 \right\|}
+\newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+
+%% ============================================================================
+%% EQUATION FORMATTING
+%% ============================================================================
+
+% Numbering/tagging
+\newcommand{\numberthis}{\addtocounter{equation}{1}\tag{\theequation}}
+
+% Text in equations
+\newcommand{\eqtext}[1]{\quad\text{#1}\quad}
+\newcommand{\where}{\quad\text{where}\quad}
+\newcommand{\with}{\quad\text{with}\quad}
+\newcommand{\for}{\quad\text{for}\quad}
+\newcommand{\suchthat}{\quad\text{such that}\quad}
+
+%% ============================================================================
+%% INDEX NOTATION HELPERS
+%% ============================================================================
+
+% Einstein summation convention reminder
+\newcommand{\sumconv}{\text{(sum over repeated indices)}}
+
+% Partial derivatives in index notation
+\newcommand{\pdi}[1]{\partial_{#1}}             % \pdi{i} = ∂_i
+
+% Covariant derivative
+\newcommand{\covd}[1]{\nabla_{#1}}
+\newcommand{\covderiv}{\nabla}
+
+%% ============================================================================
+%% MISCELLANEOUS
+%% ============================================================================
+
+% Order notation
+\newcommand{\bigo}{\mathcal{O}}
+\newcommand{\smallo}{o}
+
+% Tensor product
+\newcommand{\tensor}{\otimes}
+
+% Direct sum
+\newcommand{\dsum}{\oplus}
+
+% Maps/arrows
+\newcommand{\maps}{\colon}
+\newcommand{\mapmark}{\mapsto}
+
+% QED / proof end (alternative)
+\newcommand{\QED}{\hfill\blacksquare}
